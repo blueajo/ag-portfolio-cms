@@ -36,6 +36,10 @@ export default {
             title: 'Image'
           },
           {
+            type: 'projectVideo',
+            title: 'Video'
+          },
+          {
             type: 'richTextContainer',
             title: 'Text'
           }

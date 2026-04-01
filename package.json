@@ -7,32 +7,40 @@
   "author": "Cezar Mocan <c@cezar.io>",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "sanity start",
-    "test": "sanity check",
-    "deploy:sanity": "sanity login && sanity deploy",
+    "start": "./node_modules/.bin/sanity start",
+    "test": "./node_modules/.bin/sanity check",
+    "deploy:sanity": "./node_modules/.bin/sanity login && ./node_modules/.bin/sanity deploy",
     "deploy:avg": "npm run build && npm run sync:s3 && npm run invalidate:distribution",
     "sync:s3": "AWS_DEFAULT_PROFILE=cezar-cli aws s3 sync dist s3://cms.avg.studio",
     "invalidate:distribution": "AWS_DEFAULT_PROFILE=cezar-cli aws cloudfront create-invalidation --distribution-id EKKYRRQFO463I --paths \"/*\"",
-    "build": "sanity build"
+    "build": "./node_modules/.bin/sanity build"
   },
   "keywords": [
     "sanity"
   ],
   "dependencies": {
     "@sanity/base": "^2.1.6",
+    "@sanity/cli": "^6.2.0",
     "@sanity/color-input": "^2.1.4",
     "@sanity/components": "^2.1.4",
-    "@sanity/core": "^2.1.4",
+    "@sanity/core": "^2.36.2",
     "@sanity/default-layout": "^2.1.6",
     "@sanity/default-login": "^2.1.4",
     "@sanity/desk-tool": "^2.1.6",
+    "@sanity/icons": "1.0.0",
+    "@sanity/logos": "1.1.0",
+    "@sanity/types": "^2.35.0",
     "@sanity/vision": "^2.1.4",
     "postcss": "^7.0.30",
     "prop-types": "^15.6",
     "react": "^16.2",
     "react-dom": "^16.2",
     "react-icons": "^3.7.0",
-    "sanity-plugin-mux-input": "^0.2.1"
+    "sanity-plugin-mux-input": "^0.2.1",
+    "styled-components": "^5.3.11"
   },
-  "devDependencies": {}
+  "overrides": {
+    "@sanity/icons": "1.0.0",
+    "@sanity/logos": "1.1.0"
+  }
 }
